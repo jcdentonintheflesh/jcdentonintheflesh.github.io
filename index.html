@@ -544,27 +544,79 @@ footer a{text-decoration:none} footer a:hover{color:var(--ice)}
 @media (max-width:640px){
   .facts-row li{padding:0 0 0 0;border-left:0;flex:1 0 100%;margin-top:1rem}
 }
+
+/* ── landing: a masthead and an index, not a marketing hero ──────────── */
+.hero{position:relative;min-height:auto;display:block;border-bottom:0;
+  overflow:visible;background:var(--bg);isolation:auto}
+.hero::after{content:none}
+.hero .wrap{padding-top:clamp(1.6rem,3vw,2.4rem);padding-bottom:clamp(2.5rem,6vw,4rem);z-index:auto}
+
+.masthead{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;
+  justify-content:space-between;padding-bottom:.9rem;border-bottom:1px solid var(--ink)}
+.mh-id{display:flex;align-items:baseline;gap:.85rem}
+.mh-name{font-size:1.05rem;font-weight:640;letter-spacing:-0.015em;color:var(--ink)}
+.mh-hand,.mh-links a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3)}
+.mh-links{display:flex;gap:1.4rem}
+.mh-links a{text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+.mh-links a:hover{color:var(--ink);border-color:var(--ink)}
+
+.hero h1{margin:clamp(3rem,9vw,6.5rem) 0 0;font-size:clamp(2.3rem,6.4vw,4.8rem);
+  font-weight:600;letter-spacing:-0.042em;line-height:1.0;max-width:17ch;color:var(--ink)}
+.stmt{margin:1.5rem 0 0;max-width:56ch;color:var(--ink-3);
+  font-size:clamp(1rem,1.9vw,1.12rem);line-height:1.55}
+
+.index{list-style:none;margin:clamp(3.2rem,8vw,5.5rem) 0 0;padding:0;
+  border-top:1px solid var(--edge)}
+.index li{border-bottom:1px solid var(--edge)}
+.index a{display:grid;grid-template-columns:3.2rem minmax(9rem,14rem) 1fr auto;
+  align-items:baseline;gap:1.2rem;padding:.95rem .25rem;text-decoration:none;
+  transition:background .15s,padding-left .15s}
+.index a:hover{background:var(--bg-2);padding-left:.7rem}
+.index i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  color:var(--ink-4);font-variant-numeric:tabular-nums}
+.index a:hover i{color:var(--ice)}
+.index b{font-weight:580;font-size:1.02rem;letter-spacing:-0.01em;color:var(--ink)}
+.index em{font-style:normal;color:var(--ink-3);font-size:.95rem}
+.index u{text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-4);white-space:nowrap}
+@media (max-width:760px){
+  .index a{grid-template-columns:2.4rem 1fr;gap:.35rem 1rem}
+  .index em,.index u{grid-column:2}
+}
 </style>
 
 <div class="hero">
   <div class="wrap">
-    <div class="eyebrow rise" style="--d:0ms">JC Denton &nbsp;·&nbsp; @vxdenton</div>
-    <h1 class="rise" style="--d:90ms">I build dashboards and <span>internal tools</span></h1>
-    <p class="rise" style="--d:190ms">
-      Web apps, data pipelines and command line software. I do the database, the API, the
-      interface and the deploy. Everything below is a running build.
+
+    <header class="masthead rise" style="--d:0ms">
+      <div class="mh-id">
+        <span class="mh-name">JC Denton</span>
+        <span class="mh-hand">@vxdenton</span>
+      </div>
+      <div class="mh-links">
+        <a href="https://github.com/jcdentonintheflesh">GitHub</a>
+        <a href="https://t.me/vxdenton">Telegram</a>
+        <a href="https://x.com/vxdenton">X</a>
+      </div>
+    </header>
+
+    <h1 class="rise" style="--d:80ms">I build dashboards and internal tools.</h1>
+    <p class="stmt rise" style="--d:170ms">
+      Web apps, data pipelines and command line software. I do the database, the API,
+      the interface and the deploy.
     </p>
-    <div class="links rise" style="--d:290ms">
-      <a class="key" href="#versalife">See the work</a>
-      <a href="https://github.com/jcdentonintheflesh">GitHub</a>
-      <a href="https://t.me/vxdenton">Telegram</a>
-      <a href="https://x.com/vxdenton">X</a>
-    </div>
-    <ul class="facts-row rise" style="--d:380ms">
-      <li><b>In production</b><span>Versalife, deployed on Fly</span></li>
-      <li><b>49&#8202;&#9733;</b><span>Sarif, open source</span></li>
-      <li><b>Client work</b><span>BD dashboard, in daily use</span></li>
-    </ul>
+
+    <ol class="index rise" style="--d:260ms">
+      <li><a href="#versalife"><i>01</i><b>Versalife</b><em>Personal finance and portfolio system</em><u>In production</u></a></li>
+      <li><a href="#unatco"><i>02</i><b>BD dashboard</b><em>Competitor intel, pipeline, stream tracking</em><u>Client work</u></a></li>
+      <li><a href="#sarif"><i>03</i><b>Sarif</b><em>Award search and travel compliance</em><u>Open source &middot; 49&#9733;</u></a></li>
+      <li><a href="#keyhunter"><i>04</i><b>keyhunter</b><em>Credential scanner, async Python</em><u>CLI</u></a></li>
+      <li><a href="#xsum"><i>05</i><b>Broadcast summariser</b><em>Transcribe locally, summarise, render</em><u>Pipeline</u></a></li>
+      <li><a href="#cage"><i>06</i><b>claude-cage</b><em>Agent sandboxed to one workspace</em><u>Open source</u></a></li>
+      <li><a href="#research"><i>07</i><b>Research</b><em>Commissioned protocol coverage</em><u>Data &amp; design</u></a></li>
+    </ol>
+
   </div>
 </div>
 
